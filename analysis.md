@@ -1,5 +1,4 @@
 # Security Analysis of Repeating-Key XOR
-### Author: William Disman
 
 ## 1. Correctness
 Let $m = m_0, m_1, ... \space m_{n-1} \in \mathbb{B}^*$ and $k = k_0, k_1, ... \space k_{\ell-1} \in \mathbb{B}^+$. Given $\ell > 0$ (the length of the key is greater than zero), $i \bmod \ell$ is defined for all values where $i \geq 0$. $\mathsf{Enc}_k(m)_i = c_i = m_i \oplus k_{i \bmod \ell}$ for $0 \leq i \lt n$, and $\mathsf{Dec}_k(c)_i = c_i \oplus k_{i \bmod \ell}$.
