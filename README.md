@@ -1,7 +1,7 @@
 # Repeating-Key XOR in Python
 ![Course: Intro to Cryptography](https://img.shields.io/badge/Course-Intro%20to%20Cryptography-gold?style=flat-square) ![Python Version](https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2Fwdiz25%2Fxor_vigenere%2Fmain%2Fpyproject.toml&style=flat-square)
 
-This project implements a basic repeating-key XOR cipher in Python and utilizes pytest to verify accuracy against known plaintext-ciphertext pairs and invalid inputs.
+This project implements a basic repeating-key XOR cipher in Python and utilizes pytest to verify accuracy against known plaintext-ciphertext pairs and invalid inputs. The point of this project is to show that this cipher is not secure and should not be used outside of educational purposes. Additionally, keys provided through arguments are written to shell history. Check out the [analysis](ANALYSIS.md) for more info.
 
 ## How to Run
 
@@ -26,7 +26,7 @@ py -m pytest
 ## Usage
 
 ### Generating a Key
-Users can use the `keygen` command to generate a random hexadecimal key to use for encryption. The length of the key should be a positive integer.
+Users can use the `keygen` command to generate a random hexadecimal key to use for encryption. The length of the key is measured in bytes.
 ```text
 uv run xor_vigenere.py keygen --length <positive integer>
 ```

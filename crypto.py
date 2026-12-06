@@ -1,24 +1,26 @@
-import re, secrets, sys
+import re
+import secrets
+import sys
 
 # XOR with repeating key
 def xor_repeating(data: bytes, key: bytes) -> bytes:
     return bytes(a ^ b for a, b in zip(data, key * (len(data) // len(key) + 1)))
 
 # convert hex string to bytes
-def hex_to_bytes(hex: str, argument: str) -> bytes:
-    if argument == "Key" and not hex:
+def hex_to_bytes(hex_in: str, argument: str) -> bytes:
+    if argument == "Key" and not hex_in:
         print("Error: Key is empty", file=sys.stderr)
         sys.exit(1)
-    if len(hex) % 2 != 0:
+    if len(hex_in) % 2 != 0:
         print(f"Error: { argument } has an odd number of hex digits", file=sys.stderr)
         sys.exit(1)
-    if hex != hex.strip():
+    if hex_in != hex_in.strip():
         print(f"Error: { argument } contains leading or trailing whitespace", file=sys.stderr)
         sys.exit(1)
-    if not re.fullmatch(r"[0-9a-fA-F]*", hex):
+    if not re.fullmatch(r"[0-9a-fA-F]*", hex_in):
         print(f"Error: { argument } is not valid hex", file=sys.stderr)
         sys.exit(1)
-    return bytes.fromhex(hex)
+    return bytes.fromhex(hex_in)
 
 
 # key generation

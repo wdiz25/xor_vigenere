@@ -1,5 +1,6 @@
 import crypto
 import re
+import pytest
 
 def test_known_answers():
     plaintext = bytes.fromhex("41747461636b206174206461776e21")
@@ -63,66 +64,36 @@ def test_arbitrary_message():
 
 def test_invalid_inputs():
     # empty key
-    try: 
+    with pytest.raises(SystemExit):
         crypto.encrypt("Hello", "")
-        assert False
-    except SystemExit:
-        pass
     # odd-length key
-    try: 
+    with pytest.raises(SystemExit):
         crypto.encrypt("World", "abc")
-        assert False
-    except SystemExit:
-        pass
     # odd-length ciphertext
-    try: 
+    with pytest.raises(SystemExit):
         crypto.decrypt("abc", "5836b78f")
-        assert False
-    except SystemExit:
-        pass
     # invalid key format
-    try: 
+    with pytest.raises(SystemExit):
         crypto.encrypt("Test", "xyz")
-        assert False
-    except SystemExit:
-        pass
     # invalid ciphertext format
-    try: 
+    with pytest.raises(SystemExit):
         crypto.decrypt("xyz", "5836b78f")
-        assert False
-    except SystemExit:
-        pass
     # key with whitespace
-    try: 
+    with pytest.raises(SystemExit): 
         crypto.encrypt("Test", "    5836b78f")
-        assert False
-    except SystemExit:
-        pass
     # ciphertext with whitespace
-    try: 
+    with pytest.raises(SystemExit):
         crypto.decrypt("c3169fdb    ", "5836b78f")
-        assert False
-    except SystemExit:
-        pass
     # keygen with negative length
-    try: 
+    with pytest.raises(SystemExit):
         crypto.keygen(-3)
-        assert False
-    except SystemExit:
-        pass
     # keygen with zero length
-    try: 
+    with pytest.raises(SystemExit):
         crypto.keygen(0)
-        assert False
-    except SystemExit:
-        pass
 
 def test_invalid_utf8():
-    try: 
+    with pytest.raises(SystemExit):
         crypto.decrypt("599195cf903097287f062a0672a25f30", "5836b78f")
-        assert False
-    except SystemExit:
-        pass
 
 def test_key_generation():
     key = crypto.keygen(16)
